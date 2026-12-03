@@ -1,0 +1,27 @@
+name: Test trust-runner-user and kvm disabled
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          trust-runner-user: true
+          kvm: false
+          summarize: false
+      - name: Assert runner user is trusted
+        run: |
+          export PATH="/nix/var/nix/profiles/default/bin:$PATH"
+          nix --version
+          USER_NAME="$(id -un)"
+          echo "user: $USER_NAME"
+          cat /etc/nix/nix.conf || true
+          cat /etc/nix/nix.custom.conf 2>/dev/null || true
+          if ! grep -rqE "^\s*(extra-)?trusted-users\s*=.*\b${USER_NAME}\b" /etc/nix/; then
+            echo "FAIL: trusted-users does not include $USER_NAME"
+            exit 1
+          fi
+          echo "PASS"
