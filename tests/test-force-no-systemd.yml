@@ -1,0 +1,29 @@
+name: Test force-no-systemd
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          force-no-systemd: true
+          summarize: false
+          kvm: false
+      - name: Assert nix works without systemd
+        run: |
+          if ! command -v nix >/dev/null 2>&1; then
+            echo "FAIL: nix not found on PATH"
+            exit 1
+          fi
+          VERSION="$(nix --version)"
+          echo "nix --version: $VERSION"
+          OUT="$(nix eval --expr '1 + 2' 2>&1)"
+          echo "nix eval: $OUT"
+          if [ "$OUT" != "3" ]; then
+            echo "FAIL: expected nix eval to return 3"
+            exit 1
+          fi
+          echo "PASS"
