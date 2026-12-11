@@ -32,6 +32,7 @@ Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at
 | v3.24.3 | [`v3.24.3`](https://github.com/chainguard-actions/DeterminateSystems-determinate-nix-action/tree/v3.24.3) | [`4b04042`](https://github.com/DeterminateSystems/determinate-nix-action/commit/4b040423529d49b1a19ba918742e0aa9aa95031a) | [`HARDENING.md`](https://github.com/chainguard-actions/DeterminateSystems-determinate-nix-action/blob/v3.24.3/HARDENING.md) |
 | v3.24.4 | [`v3.24.4`](https://github.com/chainguard-actions/DeterminateSystems-determinate-nix-action/tree/v3.24.4) | [`dc616ff`](https://github.com/DeterminateSystems/determinate-nix-action/commit/dc616ff0f765e3d16f5719801515cdfbddd37cd2) | [`HARDENING.md`](https://github.com/chainguard-actions/DeterminateSystems-determinate-nix-action/blob/v3.24.4/HARDENING.md) |
 | v3.24.5 | [`v3.24.5`](https://github.com/chainguard-actions/DeterminateSystems-determinate-nix-action/tree/v3.24.5) | [`d807dec`](https://github.com/DeterminateSystems/determinate-nix-action/commit/d807decd753207f0fad037e6bef17ded35c92b04) | [`HARDENING.md`](https://github.com/chainguard-actions/DeterminateSystems-determinate-nix-action/blob/v3.24.5/HARDENING.md) |
+| v3.25.0 | [`v3.25.0`](https://github.com/chainguard-actions/DeterminateSystems-determinate-nix-action/tree/v3.25.0) | [`cd3e3d6`](https://github.com/DeterminateSystems/determinate-nix-action/commit/cd3e3d6d91e9e7ba9b416a3ad5e5ea1fbc2c072f) | [`HARDENING.md`](https://github.com/chainguard-actions/DeterminateSystems-determinate-nix-action/blob/v3.25.0/HARDENING.md) |
 
 ## Privacy
 
