@@ -1,0 +1,30 @@
+name: Test extra-conf
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          extra-conf: |
+            max-jobs = 7
+          summarize: "false"
+          diagnostic-endpoint: ""
+      - name: Assert extra-conf was written to nix config
+        run: |
+          ls -la /etc/nix || true
+          cat /etc/nix/nix.conf || true
+          cat /etc/nix/nix.custom.conf 2>/dev/null || true
+          if ! grep -rqE '^\s*max-jobs\s*=\s*7' /etc/nix/; then
+            echo "FAIL: 'max-jobs = 7' not found in /etc/nix"
+            exit 1
+          fi
+          echo "PASS"
+      - name: Assert nix works
+        run: |
+          export PATH="/nix/var/nix/profiles/default/bin:$PATH"
+          nix --version || { echo "FAIL: nix --version failed"; exit 1; }
+          echo "PASS"
